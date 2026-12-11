@@ -960,12 +960,39 @@
             <a href="#int-expedientes-polizas">2.5.b Pólizas</a>
             <a href="#int-expedientes-siniestros">2.5.c Siniestros</a>
           </nav>
-          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-personas" aria-labelledby="titulo-int-expedientes-personas">
+          <article class="caso-anidado" id="int-expedientes-personas" aria-labelledby="titulo-int-expedientes-personas">
             <div class="caso-rol-header">
               <span class="caso-rol-num" aria-hidden="true">2.5.a</span>
               <h4 id="titulo-int-expedientes-personas">Personas</h4>
             </div>
-            <p class="caso-rol-pendiente">Sin capturas en esta entrega.</p>
+            <p class="screen-desc acceso-paso-desc">
+              Expediente digital — <strong>Mi Expediente / Documentos del Expediente</strong>
+              (paso Carga de Documentos). Documentos entregados y solicitados (pendientes).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/expediente_persona.png" width="1337" height="708" alt="Expediente digital personas: documentos entregados y solicitados">
+              <figcaption class="figure-caption">Expedientes — 2.5.a Personas / Mi Expediente</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Expediente Personas">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">EXP-00</td>
+                  <td>Ver / cargar documentos de persona</td>
+                  <td>Abrir Expediente Digital → Mi Expediente; revisar entregados y pendientes.</td>
+                  <td>Se listan documentos entregados y solicitados (JPG/PNG/PDF, máx. 10 MB).</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
           <article class="caso-anidado" id="int-expedientes-polizas" aria-labelledby="titulo-int-expedientes-polizas">
             <div class="caso-rol-header">
