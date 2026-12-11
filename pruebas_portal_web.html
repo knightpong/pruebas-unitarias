@@ -439,222 +439,114 @@
             </div>
             <p class="caso-rol-desc">
               Menú <strong>Productos → Accidentes Personales → Dólares</strong>.
-              Se documentan el paso <strong>1. Datos de Asegurados</strong> (selector AMD)
-              y el paso <strong>2. Cotización y emisión con AMD = SI</strong>.
+              Flujo cotización → emisión con AMD = <strong>SI</strong> (intermediario 737).
             </p>
 
             <p class="regla-rol">
-              <strong>Usuario de pruebas / asegurado ejemplo:</strong>
-              titular <code>V-11827512</code> — CESAR ANDRES RODRIGUEZ
-              (plan <strong>USD$ 10.000</strong>, frecuencia <strong>Anual</strong>).
+              <strong>Asegurado de prueba:</strong>
+              titular <code>V-14452602</code> — FLORIMAR J BLANCO MIJARES
+              (plan <strong>USD$ 3.000</strong>, frecuencia <strong>Anual</strong>, AMD = <strong>SI</strong>).
+              Cotización <code>6-5-1209079</code> → póliza <code>6-5-496797-0</code>, recibo <code>6-5583844</code>.
             </p>
 
             <p class="regla-rol">
-              <strong>Regla funcional:</strong> en el paso
-              <strong>1. Datos de Asegurados</strong>, sección <em>Plan a Contratar</em>,
-              el intermediario responde
-              <em>«¿Contrata Atención Médica Domiciliaria (AMD)?»</em> con
-              <strong>SI</strong> o <strong>NO</strong> (obligatorio).
-              Con <strong>SI</strong>, la cotización, la proposición PDF y el
-              <strong>Cuadro Póliza</strong> emitido incluyen
-              <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong> (ej. prima <code>15,00</code>;
-              total cotización <code>170,34</code>).
+              <strong>Regla funcional:</strong> en <strong>Plan a Contratar</strong> el selector
+              <em>«¿Contrata Atención Médica Domiciliaria (AMD)?»</em> es obligatorio.
+              Con <strong>SI</strong>, cotización y Cuadro Póliza incluyen AMD
+              (prima <code>28,27</code>; total <code>76,81</code> = muerte accidental <code>48,54</code> + AMD).
             </p>
 
-            <h5 class="acceso-paso-titulo">Paso 1 — Datos de Asegurados y selector AMD</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Menú <strong>Productos → Accidentes Personales → Dólares</strong>.
-        Tras completar datos del asegurado titular, en <strong>Plan a Contratar</strong>
-        se elige el plan (ej. <code>USD$ 10.000</code>) y se responde
-        <strong>(*) ¿Contrata Atención Médica Domiciliaria (AMD)?</strong>
-        con radios <strong>SI</strong> / <strong>NO</strong>. En la captura, AMD = <strong>SI</strong>
-        y el titular es CESAR ANDRES RODRIGUEZ (<code>V-11827512</code>).
-        Luego se pulsa <strong>+ Agregar</strong> para incorporar el asegurado a la cotización.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_datos_amd_si.png" width="1024" height="671" alt="Intermediario: paso 1 Datos de Asegurados, plan USD$ 10.000, AMD = SI seleccionado">
-        <figcaption class="figure-caption">Rol Intermediario — paso 1: Plan a Contratar con selector AMD = SI</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">1. Datos de Asegurados y selector AMD</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Plan <code>USD$ 3.000</code>, AMD = <strong>SI</strong>, titular FLORIMAR J BLANCO MIJARES.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/cotizacion_ap.png" width="1158" height="600" alt="AP: datos asegurado plan USD$ 3.000 AMD SI V-14452602">
+              <figcaption class="figure-caption">AP — 1. Datos de asegurados (AMD = SI)</figcaption>
+            </figure>
 
-      <table class="tabla-pruebas" aria-label="Casos de prueba Intermediario — Cobertura AMD">
-        <thead>
-          <tr>
-            <th class="col-id">ID</th>
-            <th>Caso</th>
-            <th>Pasos</th>
-            <th>Resultado esperado</th>
-            <th class="col-resultado">Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-id">INT-00</td>
-            <td>Acceso al flujo AP Dólares</td>
-            <td>Tras login y rol Intermediario, expandir <strong>Productos → Accidentes Personales</strong> y pulsar <strong>Dólares</strong>.</td>
-            <td>Se abre el asistente en paso <strong>1. Datos de Asegurados</strong> (paso 2 = Cotización).</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-01</td>
-            <td>Visibilidad del selector AMD</td>
-            <td>Completar o cargar datos del titular; ubicar la sección <strong>Plan a Contratar</strong>.</td>
-            <td>Se muestra el campo obligatorio <strong>¿Contrata Atención Médica Domiciliaria (AMD)?</strong> con opciones <strong>SI</strong> y <strong>NO</strong>.</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-02</td>
-            <td>Agregar titular con AMD = SI</td>
-            <td>Plan <code>USD$ 10.000</code>; seleccionar <strong>SI</strong> en AMD; pulsar <strong>+ Agregar</strong>; avanzar a Cotización.</td>
-            <td>El asegurado queda agregado; en el paso 2 la tabla de coberturas incluye <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong>.</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-03</td>
-            <td>Prima AMD en cotización</td>
-            <td>Con AMD = SI y plan USD$ 10.000 (titular V-11827512), revisar la tabla <strong>Coberturas</strong> y el total.</td>
-            <td>AMD figura con prima (ej. <code>15,00</code>). Total Prima Anual = prima base + AMD (ej. <code>155,34 + 15,00 = 170,34</code>).</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-04</td>
-            <td>Generar cotización con AMD</td>
-            <td>En el paso Cotización, confirmar frecuencia (ej. Anual) y generar la cotización.</td>
-            <td>Mensaje de éxito con N° de cotización (ej. <code>6-5-1111753</code>); validez 5 días; queda disponible en Consulta para emisión posterior.</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-05</td>
-            <td>Proposición PDF incluye AMD</td>
-            <td>Abrir / descargar la <strong>Proposición de Seguros</strong> de la cotización generada.</td>
-            <td>El PDF lista <strong>Atencion Medica Domiciliaria</strong> con prima <code>15,00</code> y total anual <code>170,34</code> (mismo importe que en pantalla).</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-06</td>
-            <td>Confirmación de emisión con AMD</td>
-            <td>Desde Consulta, emitir la cotización con AMD (ej. <code>6-5-1111753</code>). Completar declaración de salud, beneficiarios, domiciliación y recaudos hasta <strong>Confirmación de Emisión de Póliza</strong>.</td>
-            <td>Se muestra la confirmación con plan, asegurado/tomador, domiciliación y declaración de salud. Al pulsar <strong>Siguiente</strong> se procesa la emisión.</td>
-            <td class="col-resultado"></td>
-          </tr>
-          <tr>
-            <td class="col-id">INT-07</td>
-            <td>Emisión exitosa y Cuadro Póliza con AMD</td>
-            <td>Confirmar emisión hasta el paso <strong>Emisión de Póliza</strong>. Abrir el <strong>Cuadro Póliza - Recibo Prima</strong>.</td>
-            <td>Mensaje de emisión satisfactoria con N° de póliza (ej. <code>6-5-423416-0</code>) y recibo (ej. <code>6-4103295</code>). El PDF incluye <strong>Atencion Medica Domiciliaria</strong> con prima anual <code>15,00</code>.</td>
-            <td class="col-resultado"></td>
-          </tr>
-        </tbody>
-      </table>
+            <h5 class="acceso-paso-titulo">2. Resumen de cotización</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Coberturas con AMD prima <code>28,27</code>; <strong>Total Prima Anual</strong> <code>76,81</code>.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/resumen_cot_ap.png" width="1166" height="722" alt="AP cotización coberturas AMD 28,27 total 76,81">
+              <figcaption class="figure-caption">AP — 2. Resumen cotización</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Paso 2 — Cotización y Emisión con AMD incluida</h5>
-      <p class="screen-desc acceso-paso-desc">
-        En <strong>Coberturas</strong> se listan Muerte Accidental, Invalidez Permanente,
-        Gastos Médicos y <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong>
-        (suma asegurada <code>0,00</code>, prima <code>15,00</code>).
-        <strong>Total Prima Anual en $</strong>: <code>170,34</code>
-        (ej. <code>155,34</code> muerte accidental + <code>15,00</code> AMD).
-        Frecuencia de pago: <strong>Anual</strong>.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_cotiza_amd_si.png" width="1024" height="780" alt="Intermediario: cotización con coberturas incluyendo AMD prima 15,00 y total 170,34">
-        <figcaption class="figure-caption">Rol Intermediario — paso 2: cotización con AMD (prima 15,00; total 170,34)</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">3. Cotización guardada</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Diálogo de éxito: cotización N° <strong>6-5-1209079</strong> (validez 5 días).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/cotizacion_guardada_ap.png" width="1130" height="594" alt="AP cotización generada N° 6-5-1209079">
+              <figcaption class="figure-caption">AP — 3. Cotización guardada N° 6-5-1209079</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Cotización generada exitosamente</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Al generar la cotización se muestra el diálogo de éxito con el número
-        (ej. <strong>6-5-1111753</strong>). La propuesta comercial tiene validez de
-        5 días continuos y queda guardada para emisión posterior desde el módulo
-        <strong>Consulta</strong>. Las coberturas en pantalla siguen mostrando AMD
-        con prima <code>15,00</code> y total <code>170,34</code>.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_cotiza_generada.png" width="1024" height="767" alt="Intermediario: diálogo Su cotización ha sido generada exitosamente con el N° 6-5-1111753">
-        <figcaption class="figure-caption">Rol Intermediario — cotización generada N° 6-5-1111753 (con AMD)</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">4. Emitir</h5>
+            <figure class="figure-screen">
+              <img src="images/emitir_ap.png" width="1130" height="560" alt="AP emitir cotización">
+              <figcaption class="figure-caption">AP — 4. Emitir</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Proposición de Seguros (PDF)</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Documento <strong>Proposición de Seguros — Banesco Accidentes Personales Protección</strong>
-        (Nro. <code>6 - 1111753</code>, producto Protección Segura, intermediario 755).
-        En coberturas del asegurado figura
-        <strong>Atencion Medica Domiciliaria</strong> con prima <code>15,00</code>
-        y <strong>Total Prima Anual a Pagar US$</strong> <code>170,34</code>,
-        consistente con la pantalla de cotización.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_proposicion_amd.png" width="935" height="630" alt="PDF Proposición de Seguros: cobertura Atencion Medica Domiciliaria prima 15,00 y total 170,34">
-        <figcaption class="figure-caption">Rol Intermediario — proposición PDF con cobertura AMD (prima 15,00)</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">5. Confirmación de emisión</h5>
+            <figure class="figure-screen">
+              <img src="images/confirmacion_emision_ap.png" width="1098" height="533" alt="AP confirmación de emisión">
+              <figcaption class="figure-caption">AP — 5. Confirmación de emisión</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Confirmación de Emisión de Póliza (con AMD)</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Tras emitir desde <strong>Consulta</strong> la cotización con AMD, el flujo llega a
-        <strong>Confirmación de Emisión de Póliza</strong>: sumas aseguradas / plan,
-        datos del asegurado titular y tomador (<code>V-11827512</code> CESAR ANDRES RODRIGUEZ),
-        domiciliación bancaria y declaración de salud confirmada (<strong>Si</strong>).
-        Para finalizar se pulsa <strong>Siguiente</strong>.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_confirmacion_emision_amd.png" width="1024" height="728" alt="Intermediario: Confirmación de Emisión de Póliza para cotización con AMD">
-        <figcaption class="figure-caption">Rol Intermediario — confirmación de emisión (cotización con AMD)</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">6. Emisión exitosa</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Póliza <strong>6-5-496797-0</strong>, recibo <strong>6-5583844</strong>.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/resumen_emision_ap.png" width="546" height="515" alt="AP emisión exitosa póliza 6-5-496797-0">
+              <figcaption class="figure-caption">AP — 6. Resumen emisión exitosa</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Emisión de póliza exitosa (con AMD)</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Paso <strong>6. Emisión de Póliza</strong> del resumen Accidentes Personales.
-        Mensaje: <em>«La emisión de la póliza se ha realizado satisfactoriamente.»</em>
-        Ejemplo: póliza <strong>6-5-423416-0</strong>, recibo <strong>6-4103295</strong>.
-        Se indica el aviso SUDEASEG de recaudos y las opciones <strong>Aceptar</strong> /
-        <strong>Opciones</strong> (cargar documentos).
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_emision_ok_amd.png" width="720" height="732" alt="Intermediario: emisión satisfactoria póliza 6-5-423416-0 recibo 6-4103295">
-        <figcaption class="figure-caption">Rol Intermediario — emisión exitosa póliza 6-5-423416-0 (con AMD)</figcaption>
-      </figure>
+            <h5 class="acceso-paso-titulo">Impresión de emisión (Cuadro Póliza / Recibo — 1ª página)</h5>
+            <p class="screen-desc acceso-paso-desc">
+              PDF <code>Recibo_6_5583844.pdf</code>, página 1: Cuadro Póliza con AMD incluida (prima <code>28,27</code>).
+            </p>
+            <figure class="figure-screen figure-sm">
+              <img src="images/impresion_emision_ap.png" width="1269" height="1642" alt="Impresión emisión AP: primera página Cuadro Póliza recibo 6-5583844">
+              <figcaption class="figure-caption">AP — impresión emisión (1ª página PDF)</figcaption>
+            </figure>
 
-      <h5 class="acceso-paso-titulo">Cuadro Póliza - Recibo Prima (con AMD)</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Documento <strong>Cuadro Póliza - Recibo Prima</strong> del producto
-        Banesco Accidentes Personales Protección Segura (póliza
-        <code>06-05-423416</code>). En <strong>Coberturas Contratadas</strong>
-        figura <strong>Atencion Medica Domiciliaria</strong> con prima anual
-        <code>15,00</code>, junto a Muerte Accidental (<code>155,34</code>),
-        Invalidez Permanente y Gastos Médicos — consistente con la cotización
-        emitida con AMD = SI.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/intermediario_cuadro_poliza_amd.png" width="740" height="799" alt="Cuadro Póliza Recibo Prima: coberturas incluyen Atencion Medica Domiciliaria prima 15,00">
-        <figcaption class="figure-caption">Rol Intermediario — Cuadro Póliza con cobertura AMD (prima 15,00)</figcaption>
-      </figure>
-
-      <h5 class="acceso-paso-titulo">Sesión intermediario 737 — plan USD$ 5.000</h5>
-      <p class="screen-desc acceso-paso-desc">
-        Capturas adicionales (intermediario 737): titular <code>V-11827512</code>, plan
-        <strong>USD$ 5.000</strong>, AMD = <strong>SI</strong>. Cotización con AMD prima
-        <code>28,27</code> y total <code>105,94</code>; cotización guardada; confirmación y resumen de emisión.
-      </p>
-      <figure class="figure-screen">
-        <img src="images/cotizacion_ap.png" width="1340" height="728" alt="AP Dólares: datos asegurado plan USD$ 5.000 AMD SI">
-        <figcaption class="figure-caption">AP 737 — paso 1: plan USD$ 5.000, AMD = SI</figcaption>
-      </figure>
-      <figure class="figure-screen">
-        <img src="images/resumen_cot_ap.png" width="1214" height="714" alt="AP cotización: coberturas con AMD 28,27 total 105,94">
-        <figcaption class="figure-caption">AP 737 — cotización AMD (prima 28,27; total 105,94)</figcaption>
-      </figure>
-      <figure class="figure-screen">
-        <img src="images/cotizacion_guardada_ap.png" width="1166" height="723" alt="AP cotización guardada exitosamente">
-        <figcaption class="figure-caption">AP 737 — cotización guardada</figcaption>
-      </figure>
-      <figure class="figure-screen">
-        <img src="images/confirmacion_emision_ap.png" width="1136" height="674" alt="Confirmación de emisión AP">
-        <figcaption class="figure-caption">AP 737 — confirmación de emisión</figcaption>
-      </figure>
-      <figure class="figure-screen">
-        <img src="images/resumen_emision_ap.png" width="573" height="597" alt="Resumen emisión AP exitosa">
-        <figcaption class="figure-caption">AP 737 — resumen emisión exitosa</figcaption>
-      </figure>
-
+            <table class="tabla-pruebas" aria-label="Casos de prueba Intermediario — AP AMD">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">INT-01</td>
+                  <td>Selector AMD visible</td>
+                  <td>Completar titular; ubicar <strong>Plan a Contratar</strong>.</td>
+                  <td>Campo obligatorio AMD con SI / NO.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+                <tr>
+                  <td class="col-id">INT-02</td>
+                  <td>Cotizar con AMD = SI</td>
+                  <td>Plan USD$ 3.000; AMD SI; generar cotización.</td>
+                  <td>Cotización <code>6-5-1209079</code>; total <code>76,81</code> con AMD <code>28,27</code>.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+                <tr>
+                  <td class="col-id">INT-03</td>
+                  <td>Emitir y Cuadro Póliza</td>
+                  <td>Emitir cotización hasta resumen; abrir PDF recibo.</td>
+                  <td>Póliza <code>6-5-496797-0</code> / recibo <code>6-5583844</code>; PDF con AMD.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
 
           <article class="caso-anidado" id="int-funerario" aria-labelledby="titulo-int-funerario">
@@ -663,36 +555,71 @@
               <h4 id="titulo-int-funerario">Funerario</h4>
             </div>
             <p class="caso-rol-desc">
-              Cotización y emisión funerario (sesión intermediario 737). Titular ejemplo
-              <code>V-11827512</code> CESAR ANDRES RODRIGUEZ — plan
-              <strong>GRUPO FAMILIAR 6 PERSONAS</strong>, suma <strong>USD$ 2.000</strong>,
-              cobertura total <strong>SI</strong> (USD$ 25.000).
+              Cotización y emisión funerario (intermediario 737). Titular
+              <code>V-14452602</code> FLORIMAR J BLANCO MIJARES — plan
+              <strong>GRUPO FAMILIAR 8 PERSONAS</strong>, suma <strong>USD$ 2.000</strong>,
+              cobertura total <strong>SI</strong> (USD$ 30.000).
+              Cotización <code>6-1209077</code> → póliza <code>6-8-191023-0</code>, recibo <code>6-5583843</code>.
             </p>
 
-            <h5 class="acceso-paso-titulo">Paso 1 — Datos de Asegurados</h5>
+            <h5 class="acceso-paso-titulo">1. Datos de Asegurados</h5>
             <figure class="figure-screen">
-              <img src="images/cotizacion_funerario.png" width="1180" height="716" alt="Funerario: datos titular plan grupo familiar 6 personas">
-              <figcaption class="figure-caption">Funerario — datos de asegurados y plan</figcaption>
+              <img src="images/cotizacion_funerario.png" width="1193" height="597" alt="Funerario: datos titular grupo familiar 8 personas">
+              <figcaption class="figure-caption">Funerario — 1. Datos de asegurados</figcaption>
             </figure>
 
-            <h5 class="acceso-paso-titulo">Paso 2 — Cotización / resumen</h5>
+            <h5 class="acceso-paso-titulo">2. Resumen de cotización</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Cobertura total prima <code>172,00</code>; total anual <code>172,00</code>.
+            </p>
             <figure class="figure-screen">
-              <img src="images/resumen_cot_funerario.png" width="1217" height="709" alt="Resumen cotización funerario">
-              <figcaption class="figure-caption">Funerario — resumen de cotización</figcaption>
-            </figure>
-            <figure class="figure-screen">
-              <img src="images/cotizacion_guardada_funerario.png" width="1178" height="685" alt="Cotización funerario guardada">
-              <figcaption class="figure-caption">Funerario — cotización guardada</figcaption>
+              <img src="images/resumen_cot_funerario.png" width="1217" height="709" alt="Resumen cotización funerario total 172,00">
+              <figcaption class="figure-caption">Funerario — 2. Resumen cotización</figcaption>
             </figure>
 
-            <h5 class="acceso-paso-titulo">Emisión</h5>
+            <h5 class="acceso-paso-titulo">3. Cotización guardada</h5>
             <figure class="figure-screen">
-              <img src="images/confirmacion_emision_funerario.png" width="1169" height="711" alt="Confirmación emisión funerario">
-              <figcaption class="figure-caption">Funerario — confirmación de emisión</figcaption>
+              <img src="images/cotizacion_guardada_funerario.png" width="1188" height="523" alt="Cotización funerario guardada">
+              <figcaption class="figure-caption">Funerario — 3. Cotización guardada</figcaption>
             </figure>
+
+            <h5 class="acceso-paso-titulo">Impresión de cotización (Proposición — 1ª página)</h5>
+            <p class="screen-desc acceso-paso-desc">
+              PDF <code>Cotizacion_6_1209077 funerario.pdf</code>, página 1: proposición Banesco Familia Segura.
+            </p>
+            <figure class="figure-screen figure-sm">
+              <img src="images/impresion_cotizacion_funerario.png" width="1275" height="1650" alt="Impresión cotización funerario primera página proposición 6-1209077">
+              <figcaption class="figure-caption">Funerario — impresión cotización (1ª página PDF)</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">4. Emitir</h5>
             <figure class="figure-screen">
-              <img src="images/resumen_emision_funerario.png" width="551" height="659" alt="Resumen emisión funerario exitosa">
-              <figcaption class="figure-caption">Funerario — resumen emisión exitosa</figcaption>
+              <img src="images/emitir_funerario.png" width="1187" height="577" alt="Funerario emitir cotización">
+              <figcaption class="figure-caption">Funerario — 4. Emitir</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">5. Confirmación de emisión</h5>
+            <figure class="figure-screen">
+              <img src="images/confirmacion_emision_funerario.png" width="1131" height="582" alt="Confirmación emisión funerario">
+              <figcaption class="figure-caption">Funerario — 5. Confirmación de emisión</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">6. Emisión exitosa</h5>
+            <p class="screen-desc acceso-paso-desc">
+              Póliza <strong>6-8-191023-0</strong>, recibo <strong>6-5583843</strong>.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/resumen_emision_funerario.png" width="541" height="458" alt="Resumen emisión funerario exitosa">
+              <figcaption class="figure-caption">Funerario — 6. Resumen emisión exitosa</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">Impresión de emisión (Recibo — 1ª página)</h5>
+            <p class="screen-desc acceso-paso-desc">
+              PDF <code>Recibo_6_5583843 funerario.pdf</code>, página 1.
+            </p>
+            <figure class="figure-screen figure-sm">
+              <img src="images/impresion_emision_funerario.png" width="1269" height="1642" alt="Impresión emisión funerario primera página recibo 6-5583843">
+              <figcaption class="figure-caption">Funerario — impresión emisión (1ª página PDF)</figcaption>
             </figure>
 
             <table class="tabla-pruebas" aria-label="Casos Funerario">
@@ -709,15 +636,15 @@
                 <tr>
                   <td class="col-id">FUN-01</td>
                   <td>Cotizar funerario</td>
-                  <td>Completar titular; plan grupo familiar; cobertura total SI; avanzar a cotización.</td>
-                  <td>Se calcula prima y se puede guardar la cotización.</td>
+                  <td>Titular V-14452602; plan grupo familiar 8; cobertura total SI; guardar.</td>
+                  <td>Cotización (ej. <code>6-1209077</code>); prima total <code>172,00</code>; PDF proposición disponible.</td>
                   <td class="col-resultado"></td>
                 </tr>
                 <tr>
                   <td class="col-id">FUN-02</td>
                   <td>Emitir funerario</td>
-                  <td>Desde cotización guardada, completar confirmación hasta emisión.</td>
-                  <td>Emisión satisfactoria con N° de póliza / recibo.</td>
+                  <td>Emitir hasta resumen; abrir PDF recibo.</td>
+                  <td>Póliza <code>6-8-191023-0</code> / recibo <code>6-5583843</code>.</td>
                   <td class="col-resultado"></td>
                 </tr>
               </tbody>
@@ -737,24 +664,30 @@
 
           <h5 class="acceso-paso-titulo">1. Buscar pólizas</h5>
           <figure class="figure-screen">
-            <img src="images/siniestro_auto_1.png" width="1117" height="571" alt="Siniestro auto: buscar pólizas V-5636037">
-            <figcaption class="figure-caption">Siniestros Auto — búsqueda de pólizas</figcaption>
+            <img src="images/siniestro_auto_1.png" width="1092" height="583" alt="Siniestro auto: buscar pólizas">
+            <figcaption class="figure-caption">Siniestros Auto — 1. Búsqueda de pólizas</figcaption>
           </figure>
 
           <h5 class="acceso-paso-titulo">2–3. Datos / declaración</h5>
           <figure class="figure-screen">
-            <img src="images/siniestro_auto_2.png" width="1193" height="691" alt="Siniestro auto paso datos o declaración">
-            <figcaption class="figure-caption">Siniestros Auto — datos / declaración de daños</figcaption>
+            <img src="images/siniestro_auto_2.png" width="1160" height="655" alt="Siniestro auto paso datos o declaración">
+            <figcaption class="figure-caption">Siniestros Auto — 2. Datos / declaración</figcaption>
           </figure>
           <figure class="figure-screen">
-            <img src="images/siniestro_auto_3.png" width="1194" height="516" alt="Siniestro auto paso recaudos o continuación">
-            <figcaption class="figure-caption">Siniestros Auto — continuación del flujo</figcaption>
+            <img src="images/siniestro_auto_3.png" width="1157" height="604" alt="Siniestro auto paso recaudos o continuación">
+            <figcaption class="figure-caption">Siniestros Auto — 3. Continuación del flujo</figcaption>
           </figure>
 
           <h5 class="acceso-paso-titulo">4. Confirmación</h5>
           <figure class="figure-screen">
-            <img src="images/siniestro_auto_4.png" width="1144" height="512" alt="Siniestro auto confirmación">
-            <figcaption class="figure-caption">Siniestros Auto — confirmación</figcaption>
+            <img src="images/siniestro_auto_4.png" width="1120" height="570" alt="Siniestro auto confirmación">
+            <figcaption class="figure-caption">Siniestros Auto — 4. Confirmación</figcaption>
+          </figure>
+
+          <h5 class="acceso-paso-titulo">5. Siniestro declarado</h5>
+          <figure class="figure-screen">
+            <img src="images/siniestro_auto_5.png" width="1098" height="706" alt="Siniestro auto declarado">
+            <figcaption class="figure-caption">Siniestros Auto — 5. Siniestro declarado</figcaption>
           </figure>
 
           <table class="tabla-pruebas" aria-label="Casos Siniestros Auto">
@@ -777,9 +710,9 @@
               </tr>
               <tr>
                 <td class="col-id">SAU-02</td>
-                <td>Declarar hasta confirmación</td>
-                <td>Completar datos, declaración, recaudos y confirmar.</td>
-                <td>Se muestra confirmación / siniestro declarado.</td>
+                <td>Declarar hasta siniestro declarado</td>
+                <td>Completar datos, declaración, recaudos, confirmar.</td>
+                <td>Se muestra pantalla de siniestro declarado.</td>
                 <td class="col-resultado"></td>
               </tr>
             </tbody>
@@ -1028,6 +961,7 @@
         <h2 id="titulo-proveedores">Rol Proveedores</h2>
         <p class="screen-desc">
           Tras login y selección de <strong>Proveedor</strong>, los casos se agrupan por módulo.
+          Pruebas con proveedor <code>0110005</code>.
         </p>
       </div>
 
@@ -1048,17 +982,65 @@
             <a href="#prov-comprobantes">3.1.a Comprobantes de Retención</a>
             <a href="#prov-ordenes">3.1.b Órdenes Médicas</a>
           </nav>
-          <article class="caso-anidado caso-anidado-vacio" id="prov-comprobantes" aria-labelledby="titulo-prov-comprobantes">
+          <article class="caso-anidado" id="prov-comprobantes" aria-labelledby="titulo-prov-comprobantes">
             <div class="caso-rol-header">
               <span class="caso-rol-num" aria-hidden="true">3.1.a</span>
               <h4 id="titulo-prov-comprobantes">Comprobantes de Retención</h4>
             </div>
+            <figure class="figure-screen">
+              <img src="images/prov_comprobantes.png" width="1119" height="535" alt="Proveedor 0110005: consulta comprobantes de retención">
+              <figcaption class="figure-caption">Proveedor 0110005 — comprobantes de retención</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Comprobantes Retención">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">PRV-01</td>
+                  <td>Consultar comprobantes</td>
+                  <td>Rol Proveedor; abrir Consultas → Comprobantes de Retención; aplicar filtros.</td>
+                  <td>Se listan comprobantes del proveedor.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
-          <article class="caso-anidado caso-anidado-vacio" id="prov-ordenes" aria-labelledby="titulo-prov-ordenes">
+          <article class="caso-anidado" id="prov-ordenes" aria-labelledby="titulo-prov-ordenes">
             <div class="caso-rol-header">
               <span class="caso-rol-num" aria-hidden="true">3.1.b</span>
               <h4 id="titulo-prov-ordenes">Órdenes Médicas</h4>
             </div>
+            <figure class="figure-screen">
+              <img src="images/prov_ordenes.png" width="1126" height="392" alt="Proveedor 0110005: consulta órdenes médicas">
+              <figcaption class="figure-caption">Proveedor 0110005 — órdenes médicas</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Órdenes Médicas">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">PRV-02</td>
+                  <td>Consultar órdenes médicas</td>
+                  <td>Abrir Consultas → Órdenes Médicas; aplicar filtros.</td>
+                  <td>Se muestran órdenes asociadas al proveedor.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
         </article>
 
@@ -1067,7 +1049,30 @@
             <span class="caso-rol-num" aria-hidden="true">3.2</span>
             <h3 id="titulo-prov-clave">Clave de Emergencia</h3>
           </div>
-          <p class="caso-rol-pendiente">Casos de esta sección pendientes de documentar.</p>
+          <figure class="figure-screen">
+            <img src="images/prov_clave_emergencia.png" width="1115" height="538" alt="Proveedor 0110005: clave de emergencia">
+            <figcaption class="figure-caption">Proveedor 0110005 — clave de emergencia</figcaption>
+          </figure>
+          <table class="tabla-pruebas" aria-label="Casos Clave de Emergencia">
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th>Caso</th>
+                <th>Pasos</th>
+                <th>Resultado esperado</th>
+                <th class="col-resultado">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">PRV-03</td>
+                <td>Clave de emergencia</td>
+                <td>Abrir Clave de Emergencia; completar / consultar según pantalla.</td>
+                <td>Operación disponible para el proveedor 0110005.</td>
+                <td class="col-resultado"></td>
+              </tr>
+            </tbody>
+          </table>
         </article>
       </div>
     </section>
