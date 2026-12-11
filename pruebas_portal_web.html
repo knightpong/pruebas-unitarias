@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas unitarias — Cobertura AMD (AP 50400)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Portal Banesco Seguros Online</h1>
+      <p class="subtitle">Pruebas unitarias / homologación — Banesco Seguros Online</p>
+    </div>
+  </header>
+
+  <nav class="screen-nav" aria-label="Secciones del documento">
+    <div class="wrap">
+      <span class="label">Secciones</span>
+      <a href="#acceso">Acceso</a>
+      <a href="#rol-intermediario">Intermediario</a>
+      <a href="#int-consultas">2.1 Consultas</a>
+      <a href="#int-cotizacion-personas">2.2 Cotización</a>
+      <a href="#int-ap">2.2.a Accidentes Personales</a>
+      <a href="#int-funerario">2.2.b Funerario</a>
+      <a href="#int-siniestros-auto">2.3 Siniestros Auto</a>
+      <a href="#int-siniestros-personas">2.3.1 Siniestros Personas</a>
+      <a href="#int-requerimientos">2.4 Requerimientos</a>
+      <a href="#int-expedientes">2.5 Expedientes</a>
+      <a href="#rol-proveedores">Proveedores</a>
+      <a href="#prov-consultas">3.1 Consultas</a>
+      <a href="#prov-clave-emergencia">3.2 Clave de Emergencia</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="intro-doc">
+      <p>
+        Documento de <strong>pruebas unitarias</strong> del ajuste
+        <strong>Inclusión de cobertura Atención Médica Domiciliaria (AMD)</strong>
+        en el producto <strong>Accidentes Personales Individual 50400</strong>.
+        Se valida el selector de cobertura, el impacto en prima y la emisión,
+        desde el punto de vista del rol:
+      </p>
+      <ul class="lista-roles">
+        <li><strong>Intermediario</strong> — código de rol <code>10001</code></li>
+        <li><strong>Proveedor</strong></li>
+      </ul>
+      <p>
+        El rol <strong>Intermediario</strong> agrupa
+        <strong>2.1 Consultas</strong>,
+        <strong>2.2 Cotización y Emisión Personas</strong>
+        (en esta versión, <strong>2.2.a Accidentes Personales</strong>, pasos 1 y 2),
+        <strong>2.3 Siniestros Auto</strong>,
+        <strong>2.3.1 Siniestros Personas</strong>,
+        <strong>2.4 Gestión de Requerimientos</strong> y
+        <strong>2.5 Expedientes</strong>.
+      </p>
+      <p>
+        El rol <strong>Proveedor</strong> agrupa
+        <strong>3.1 Consultas</strong>
+        (<strong>3.1.a Comprobantes de Retención</strong> y
+        <strong>3.1.b Órdenes Médicas</strong>) y
+        <strong>3.2 Clave de Emergencia</strong>.
+      </p>
+      <p>
+        Antes de describir el comportamiento por rol, todo usuario inicia por las
+        pantallas de <strong>login</strong> y <strong>selección de rol</strong>.
+        La columna <em>Resultado</em> de cada caso queda disponible para marcar
+        OK / Falló en homologación.
+      </p>
+    </div>
+
+    <!-- ========== ACCESO ========== -->
+    <section id="acceso" class="screen screen-acceso" aria-labelledby="titulo-acceso">
+      <div class="screen-header">
+        <span class="screen-num" aria-hidden="true">1</span>
+        <h2 id="titulo-acceso">Acceso al portal</h2>
+        <p class="screen-desc">
+          Flujo de entrada común: <strong>ingreso de usuario y clave</strong>
+          y, a continuación, <strong>selección del tipo de usuario</strong> con el que se
+          ejecutarán los diferentes tipos de operaciones como Cotización y Emisión, Consultas, Siniestros, etc.
+        </p>
+      </div>
+
+      <div class="acceso-subsecciones">
+        <article class="acceso-paso" id="acceso-ingreso" aria-labelledby="acceso-ingreso-titulo">
+          <h3 id="acceso-ingreso-titulo" class="acceso-paso-titulo">Ingreso (usuario y clave)</h3>
+          <p class="screen-desc acceso-paso-desc">
+            Pantalla <strong>Ingrese sus datos</strong>: usuario, clave, enlace
+            «¿Olvidó su clave?» y botón <strong>Ingresar</strong>. En el panel lateral
+            se ofrece afiliación y el buzón de soporte
+            <code>gestion_usuarios_web_ve@banescoseguros.com</code>.
+          </p>
+          <figure class="figure-screen">
+            <img src="images/login.png" width="1024" height="675" alt="Pantalla de login: Ingrese sus datos y ¿Desea afiliarse?">
+            <figcaption class="figure-caption">Login del portal Banesco Seguros Online</figcaption>
+          </figure>
+          <table class="tabla-pruebas" aria-label="Casos de prueba de login">
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th>Caso</th>
+                <th>Pasos</th>
+                <th>Resultado esperado</th>
+                <th class="col-resultado">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">ACC-01</td>
+                <td>Login válido</td>
+                <td>Ingresar usuario y clave correctos; pulsar <strong>Ingresar</strong>.</td>
+                <td>Se autentica y avanza a selección de rol (o al menú si el rol ya está definido).</td>
+                <td class="col-resultado"></td>
+              </tr>
+              <tr>
+                <td class="col-id">ACC-02</td>
+                <td>Login inválido</td>
+                <td>Ingresar usuario o clave incorrectos; pulsar <strong>Ingresar</strong>.</td>
+                <td>Se muestra mensaje de error y no se permite el acceso.</td>
+                <td class="col-resultado"></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="acceso-paso" id="acceso-roles" aria-labelledby="acceso-roles-titulo">
+          <h3 id="acceso-roles-titulo" class="acceso-paso-titulo">Selección de roles</h3>
+          <p class="screen-desc acceso-paso-desc">
+            Pantalla <strong>Proceso de Afiliación / Tipo de usuario</strong>: el usuario
+            elige el rol con el que operará (según los roles asignados a su usuario) y
+            continúa hacia el menú de la aplicación.
+          </p>
+          <figure class="figure-screen figure-sm">
+            <img src="images/seleccion_rol.png" width="741" height="434" alt="Selección de rol: Tipo de usuario Intermediario, Proveedor, Cliente, Enlace">
+            <figcaption class="figure-caption">Selección de tipo de usuario (rol)</figcaption>
+          </figure>
+          <table class="tabla-pruebas" aria-label="Casos de prueba de selección de rol">
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th>Caso</th>
+                <th>Pasos</th>
+                <th>Resultado esperado</th>
+                <th class="col-resultado">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">ACC-03</td>
+                <td>Seleccionar rol Intermediario</td>
+                <td>En <strong>Tipo de usuario</strong>, elegir Intermediario y continuar.</td>
+                <td>La sesión queda con rol <code>10001</code>; se muestra el menú con <strong>Productos → Accidentes Personales → Dólares</strong>.</td>
+                <td class="col-resultado"></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== INTERMEDIARIO ========== -->
+    <section id="rol-intermediario" class="screen" aria-labelledby="titulo-intermediario">
+      <div class="screen-header">
+        <span class="screen-num" aria-hidden="true">2</span>
+        <h2 id="titulo-intermediario">Rol Intermediario</h2>
+        <p class="screen-desc">
+          Código de rol <code>10001</code> (productor). Tras login y selección de
+          <strong>Intermediario</strong>, los casos se agrupan por módulo.
+          Las pruebas se realizaron con el intermediario
+          <strong>TRAVIRA SOCIEDAD DE CORRETAJE DE SEGUROS, C.A.</strong>, código
+          <code>737</code>.
+        </p>
+      </div>
+
+      <nav class="notificacion-mini-nav" aria-label="Casos del rol Intermediario">
+        <a href="#int-consultas">2.1 Consultas</a>
+        <a href="#int-cotizacion-personas">2.2 Cotización y Emisión Personas</a>
+        <a href="#int-ap">2.2.a Accidentes Personales</a>
+        <a href="#int-funerario">2.2.b Funerario</a>
+        <a href="#int-siniestros-auto">2.3 Siniestros Auto</a>
+        <a href="#int-siniestros-personas">2.3.1 Siniestros Personas</a>
+        <a href="#int-requerimientos">2.4 Gestión de Requerimientos</a>
+        <a href="#int-expedientes">2.5 Expedientes</a>
+      </nav>
+
+      <div class="casos-rol">
+        <article class="caso-rol" id="int-consultas" aria-labelledby="titulo-int-consultas">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.1</span>
+            <h3 id="titulo-int-consultas">Consultas</h3>
+          </div>
+          <nav class="notificacion-mini-nav" aria-label="Subpuntos de Consultas">
+            <a href="#int-consultas-polizas">2.1.a Pólizas</a>
+            <a href="#int-consultas-recibos">2.1.b Recibos</a>
+            <a href="#int-consultas-siniestros">2.1.c Siniestros</a>
+            <a href="#int-consultas-polizas-renovar">2.1.d Pólizas a Renovar</a>
+            <a href="#int-consultas-siniestros-2">2.1.e Siniestros</a>
+            <a href="#int-consultas-comisiones">2.1.f Comisiones</a>
+            <a href="#int-consultas-anticipos">2.1.g Anticipos</a>
+          </nav>
+
+          <article class="caso-anidado" id="int-consultas-polizas" aria-labelledby="titulo-int-consultas-polizas">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.a</span>
+              <h4 id="titulo-int-consultas-polizas">Pólizas</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Pólizas</strong>. Filtros por periodo, producto, estatus, moneda,
+              cédula/RIF y póliza. Resultado: listado con prima, IGTF, prima total y estatus
+              (ej. <strong>VIGENTE</strong>).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_polizas.png" width="1136" height="546" alt="Consulta de pólizas: filtros MES ACTUAL y tabla con pólizas vigentes">
+              <figcaption class="figure-caption">Intermediario — consulta de pólizas (periodo mes actual)</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Pólizas">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-01</td>
+                  <td>Listar pólizas del periodo</td>
+                  <td>Seleccionar periodo (ej. MES ACTUAL); pulsar <strong>Aplicar</strong>.</td>
+                  <td>Se muestran pólizas con columnas de vigencia, prima, IGTF, total y estatus.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-consultas-recibos" aria-labelledby="titulo-int-consultas-recibos">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.b</span>
+              <h4 id="titulo-int-consultas-recibos">Recibos</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Recibos</strong>. Misma lógica de filtros; tabla con N° recibo,
+              póliza, asegurado, estatus de pago, primas e impresión.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_recibos.png" width="1149" height="549" alt="Consulta de recibos: tabla con estatus PENDIENTE POR PAGAR">
+              <figcaption class="figure-caption">Intermediario — consulta de recibos</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Recibos">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-02</td>
+                  <td>Listar recibos del periodo</td>
+                  <td>Aplicar filtros de periodo; revisar grilla de recibos.</td>
+                  <td>Se listan recibos con estatus (ej. PENDIENTE POR PAGAR), prima e IGTF.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-consultas-siniestros" aria-labelledby="titulo-int-consultas-siniestros">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.c</span>
+              <h4 id="titulo-int-consultas-siniestros">Siniestros</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Siniestros</strong>. Consulta de siniestros asociados al intermediario
+              con filtros y grilla de resultados.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_siniestros.png" width="1140" height="547" alt="Consulta de siniestros del intermediario">
+              <figcaption class="figure-caption">Intermediario — consulta de siniestros</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Siniestros">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-03</td>
+                  <td>Consultar siniestros</td>
+                  <td>Abrir Consultas → Siniestros; aplicar filtros; revisar listado.</td>
+                  <td>Se muestran siniestros del intermediario según criterios aplicados.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-consultas-polizas-renovar" aria-labelledby="titulo-int-consultas-polizas-renovar">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.d</span>
+              <h4 id="titulo-int-consultas-polizas-renovar">Pólizas a Renovar</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Pólizas a Renovar</strong>. Listado de pólizas próximas a vencimiento
+              o en ventana de renovación.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_polizas_renovar.png" width="1135" height="559" alt="Consulta de pólizas a renovar">
+              <figcaption class="figure-caption">Intermediario — pólizas a renovar</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Pólizas a Renovar">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-04</td>
+                  <td>Listar pólizas a renovar</td>
+                  <td>Abrir Consultas → Pólizas a Renovar; aplicar filtros.</td>
+                  <td>Se listan pólizas elegibles / próximas a renovar.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado caso-anidado-vacio" id="int-consultas-siniestros-2" aria-labelledby="titulo-int-consultas-siniestros-2">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.e</span>
+              <h4 id="titulo-int-consultas-siniestros-2">Siniestros</h4>
+            </div>
+            <p class="caso-rol-pendiente">Misma consulta documentada en <a href="#int-consultas-siniestros">2.1.c</a>.</p>
+          </article>
+
+          <article class="caso-anidado" id="int-consultas-comisiones" aria-labelledby="titulo-int-consultas-comisiones">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.f</span>
+              <h4 id="titulo-int-consultas-comisiones">Comisiones</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Comisiones</strong> (<em>Comisiones y Bonos</em>).
+              Filtro por año/periodo; tabla con movimiento, prima, comisión, egreso y estatus de domiciliación.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_comisiones.png" width="1129" height="552" alt="Comisiones y Bonos: tabla con pagos de comisión y bonificaciones">
+              <figcaption class="figure-caption">Intermediario — consulta de comisiones y bonos</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Comisiones">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-05</td>
+                  <td>Consultar comisiones del año</td>
+                  <td>Periodo AÑO ACTUAL; pulsar <strong>Aplicar</strong>.</td>
+                  <td>Se listan movimientos (PAGO COMISION / BONIFICACIÓN) con montos y estatus.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-consultas-anticipos" aria-labelledby="titulo-int-consultas-anticipos">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.1.g</span>
+              <h4 id="titulo-int-consultas-anticipos">Anticipos</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Menú <strong>Consultas → Anticipos</strong>. Consulta de anticipos del intermediario
+              con filtros y grilla de resultados.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/consulta_anticipos.png" width="1133" height="388" alt="Consulta de anticipos del intermediario">
+              <figcaption class="figure-caption">Intermediario — consulta de anticipos</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Anticipos">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">CON-06</td>
+                  <td>Consultar anticipos</td>
+                  <td>Abrir Consultas → Anticipos; aplicar filtros.</td>
+                  <td>Se muestran anticipos según criterios del intermediario.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </article>
+
+        <article class="caso-rol" id="int-cotizacion-personas" aria-labelledby="titulo-int-cotizacion">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.2</span>
+            <h3 id="titulo-int-cotizacion">Cotización y Emisión Personas</h3>
+          </div>
+          <p class="caso-rol-desc">
+            Cotización y emisión de productos de personas:
+            <strong>2.2.a Accidentes Personales</strong> (cobertura AMD) y
+            <strong>2.2.b Funerario</strong>.
+          </p>
+
+          <article class="caso-anidado" id="int-ap" aria-labelledby="titulo-int-ap">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.2.a</span>
+              <h4 id="titulo-int-ap">Accidentes Personales</h4>
+            </div>
+            <p class="caso-rol-desc">
+              Menú <strong>Productos → Accidentes Personales → Dólares</strong>.
+              Se documentan el paso <strong>1. Datos de Asegurados</strong> (selector AMD)
+              y el paso <strong>2. Cotización y emisión con AMD = SI</strong>.
+            </p>
+
+            <p class="regla-rol">
+              <strong>Usuario de pruebas / asegurado ejemplo:</strong>
+              titular <code>V-11827512</code> — CESAR ANDRES RODRIGUEZ
+              (plan <strong>USD$ 10.000</strong>, frecuencia <strong>Anual</strong>).
+            </p>
+
+            <p class="regla-rol">
+              <strong>Regla funcional:</strong> en el paso
+              <strong>1. Datos de Asegurados</strong>, sección <em>Plan a Contratar</em>,
+              el intermediario responde
+              <em>«¿Contrata Atención Médica Domiciliaria (AMD)?»</em> con
+              <strong>SI</strong> o <strong>NO</strong> (obligatorio).
+              Con <strong>SI</strong>, la cotización, la proposición PDF y el
+              <strong>Cuadro Póliza</strong> emitido incluyen
+              <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong> (ej. prima <code>15,00</code>;
+              total cotización <code>170,34</code>).
+            </p>
+
+            <h5 class="acceso-paso-titulo">Paso 1 — Datos de Asegurados y selector AMD</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Menú <strong>Productos → Accidentes Personales → Dólares</strong>.
+        Tras completar datos del asegurado titular, en <strong>Plan a Contratar</strong>
+        se elige el plan (ej. <code>USD$ 10.000</code>) y se responde
+        <strong>(*) ¿Contrata Atención Médica Domiciliaria (AMD)?</strong>
+        con radios <strong>SI</strong> / <strong>NO</strong>. En la captura, AMD = <strong>SI</strong>
+        y el titular es CESAR ANDRES RODRIGUEZ (<code>V-11827512</code>).
+        Luego se pulsa <strong>+ Agregar</strong> para incorporar el asegurado a la cotización.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_datos_amd_si.png" width="1024" height="671" alt="Intermediario: paso 1 Datos de Asegurados, plan USD$ 10.000, AMD = SI seleccionado">
+        <figcaption class="figure-caption">Rol Intermediario — paso 1: Plan a Contratar con selector AMD = SI</figcaption>
+      </figure>
+
+      <table class="tabla-pruebas" aria-label="Casos de prueba Intermediario — Cobertura AMD">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Caso</th>
+            <th>Pasos</th>
+            <th>Resultado esperado</th>
+            <th class="col-resultado">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">INT-00</td>
+            <td>Acceso al flujo AP Dólares</td>
+            <td>Tras login y rol Intermediario, expandir <strong>Productos → Accidentes Personales</strong> y pulsar <strong>Dólares</strong>.</td>
+            <td>Se abre el asistente en paso <strong>1. Datos de Asegurados</strong> (paso 2 = Cotización).</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-01</td>
+            <td>Visibilidad del selector AMD</td>
+            <td>Completar o cargar datos del titular; ubicar la sección <strong>Plan a Contratar</strong>.</td>
+            <td>Se muestra el campo obligatorio <strong>¿Contrata Atención Médica Domiciliaria (AMD)?</strong> con opciones <strong>SI</strong> y <strong>NO</strong>.</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-02</td>
+            <td>Agregar titular con AMD = SI</td>
+            <td>Plan <code>USD$ 10.000</code>; seleccionar <strong>SI</strong> en AMD; pulsar <strong>+ Agregar</strong>; avanzar a Cotización.</td>
+            <td>El asegurado queda agregado; en el paso 2 la tabla de coberturas incluye <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong>.</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-03</td>
+            <td>Prima AMD en cotización</td>
+            <td>Con AMD = SI y plan USD$ 10.000 (titular V-11827512), revisar la tabla <strong>Coberturas</strong> y el total.</td>
+            <td>AMD figura con prima (ej. <code>15,00</code>). Total Prima Anual = prima base + AMD (ej. <code>155,34 + 15,00 = 170,34</code>).</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-04</td>
+            <td>Generar cotización con AMD</td>
+            <td>En el paso Cotización, confirmar frecuencia (ej. Anual) y generar la cotización.</td>
+            <td>Mensaje de éxito con N° de cotización (ej. <code>6-5-1111753</code>); validez 5 días; queda disponible en Consulta para emisión posterior.</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-05</td>
+            <td>Proposición PDF incluye AMD</td>
+            <td>Abrir / descargar la <strong>Proposición de Seguros</strong> de la cotización generada.</td>
+            <td>El PDF lista <strong>Atencion Medica Domiciliaria</strong> con prima <code>15,00</code> y total anual <code>170,34</code> (mismo importe que en pantalla).</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-06</td>
+            <td>Confirmación de emisión con AMD</td>
+            <td>Desde Consulta, emitir la cotización con AMD (ej. <code>6-5-1111753</code>). Completar declaración de salud, beneficiarios, domiciliación y recaudos hasta <strong>Confirmación de Emisión de Póliza</strong>.</td>
+            <td>Se muestra la confirmación con plan, asegurado/tomador, domiciliación y declaración de salud. Al pulsar <strong>Siguiente</strong> se procesa la emisión.</td>
+            <td class="col-resultado"></td>
+          </tr>
+          <tr>
+            <td class="col-id">INT-07</td>
+            <td>Emisión exitosa y Cuadro Póliza con AMD</td>
+            <td>Confirmar emisión hasta el paso <strong>Emisión de Póliza</strong>. Abrir el <strong>Cuadro Póliza - Recibo Prima</strong>.</td>
+            <td>Mensaje de emisión satisfactoria con N° de póliza (ej. <code>6-5-423416-0</code>) y recibo (ej. <code>6-4103295</code>). El PDF incluye <strong>Atencion Medica Domiciliaria</strong> con prima anual <code>15,00</code>.</td>
+            <td class="col-resultado"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h5 class="acceso-paso-titulo">Paso 2 — Cotización y Emisión con AMD incluida</h5>
+      <p class="screen-desc acceso-paso-desc">
+        En <strong>Coberturas</strong> se listan Muerte Accidental, Invalidez Permanente,
+        Gastos Médicos y <strong>ATENCIÓN MÉDICA DOMICILIARIA (AMD)</strong>
+        (suma asegurada <code>0,00</code>, prima <code>15,00</code>).
+        <strong>Total Prima Anual en $</strong>: <code>170,34</code>
+        (ej. <code>155,34</code> muerte accidental + <code>15,00</code> AMD).
+        Frecuencia de pago: <strong>Anual</strong>.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_cotiza_amd_si.png" width="1024" height="780" alt="Intermediario: cotización con coberturas incluyendo AMD prima 15,00 y total 170,34">
+        <figcaption class="figure-caption">Rol Intermediario — paso 2: cotización con AMD (prima 15,00; total 170,34)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Cotización generada exitosamente</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Al generar la cotización se muestra el diálogo de éxito con el número
+        (ej. <strong>6-5-1111753</strong>). La propuesta comercial tiene validez de
+        5 días continuos y queda guardada para emisión posterior desde el módulo
+        <strong>Consulta</strong>. Las coberturas en pantalla siguen mostrando AMD
+        con prima <code>15,00</code> y total <code>170,34</code>.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_cotiza_generada.png" width="1024" height="767" alt="Intermediario: diálogo Su cotización ha sido generada exitosamente con el N° 6-5-1111753">
+        <figcaption class="figure-caption">Rol Intermediario — cotización generada N° 6-5-1111753 (con AMD)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Proposición de Seguros (PDF)</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Documento <strong>Proposición de Seguros — Banesco Accidentes Personales Protección</strong>
+        (Nro. <code>6 - 1111753</code>, producto Protección Segura, intermediario 755).
+        En coberturas del asegurado figura
+        <strong>Atencion Medica Domiciliaria</strong> con prima <code>15,00</code>
+        y <strong>Total Prima Anual a Pagar US$</strong> <code>170,34</code>,
+        consistente con la pantalla de cotización.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_proposicion_amd.png" width="935" height="630" alt="PDF Proposición de Seguros: cobertura Atencion Medica Domiciliaria prima 15,00 y total 170,34">
+        <figcaption class="figure-caption">Rol Intermediario — proposición PDF con cobertura AMD (prima 15,00)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Confirmación de Emisión de Póliza (con AMD)</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Tras emitir desde <strong>Consulta</strong> la cotización con AMD, el flujo llega a
+        <strong>Confirmación de Emisión de Póliza</strong>: sumas aseguradas / plan,
+        datos del asegurado titular y tomador (<code>V-11827512</code> CESAR ANDRES RODRIGUEZ),
+        domiciliación bancaria y declaración de salud confirmada (<strong>Si</strong>).
+        Para finalizar se pulsa <strong>Siguiente</strong>.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_confirmacion_emision_amd.png" width="1024" height="728" alt="Intermediario: Confirmación de Emisión de Póliza para cotización con AMD">
+        <figcaption class="figure-caption">Rol Intermediario — confirmación de emisión (cotización con AMD)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Emisión de póliza exitosa (con AMD)</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Paso <strong>6. Emisión de Póliza</strong> del resumen Accidentes Personales.
+        Mensaje: <em>«La emisión de la póliza se ha realizado satisfactoriamente.»</em>
+        Ejemplo: póliza <strong>6-5-423416-0</strong>, recibo <strong>6-4103295</strong>.
+        Se indica el aviso SUDEASEG de recaudos y las opciones <strong>Aceptar</strong> /
+        <strong>Opciones</strong> (cargar documentos).
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_emision_ok_amd.png" width="720" height="732" alt="Intermediario: emisión satisfactoria póliza 6-5-423416-0 recibo 6-4103295">
+        <figcaption class="figure-caption">Rol Intermediario — emisión exitosa póliza 6-5-423416-0 (con AMD)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Cuadro Póliza - Recibo Prima (con AMD)</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Documento <strong>Cuadro Póliza - Recibo Prima</strong> del producto
+        Banesco Accidentes Personales Protección Segura (póliza
+        <code>06-05-423416</code>). En <strong>Coberturas Contratadas</strong>
+        figura <strong>Atencion Medica Domiciliaria</strong> con prima anual
+        <code>15,00</code>, junto a Muerte Accidental (<code>155,34</code>),
+        Invalidez Permanente y Gastos Médicos — consistente con la cotización
+        emitida con AMD = SI.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/intermediario_cuadro_poliza_amd.png" width="740" height="799" alt="Cuadro Póliza Recibo Prima: coberturas incluyen Atencion Medica Domiciliaria prima 15,00">
+        <figcaption class="figure-caption">Rol Intermediario — Cuadro Póliza con cobertura AMD (prima 15,00)</figcaption>
+      </figure>
+
+      <h5 class="acceso-paso-titulo">Sesión intermediario 737 — plan USD$ 5.000</h5>
+      <p class="screen-desc acceso-paso-desc">
+        Capturas adicionales (intermediario 737): titular <code>V-11827512</code>, plan
+        <strong>USD$ 5.000</strong>, AMD = <strong>SI</strong>. Cotización con AMD prima
+        <code>28,27</code> y total <code>105,94</code>; cotización guardada; confirmación y resumen de emisión.
+      </p>
+      <figure class="figure-screen">
+        <img src="images/cotizacion_ap.png" width="1340" height="728" alt="AP Dólares: datos asegurado plan USD$ 5.000 AMD SI">
+        <figcaption class="figure-caption">AP 737 — paso 1: plan USD$ 5.000, AMD = SI</figcaption>
+      </figure>
+      <figure class="figure-screen">
+        <img src="images/resumen_cot_ap.png" width="1214" height="714" alt="AP cotización: coberturas con AMD 28,27 total 105,94">
+        <figcaption class="figure-caption">AP 737 — cotización AMD (prima 28,27; total 105,94)</figcaption>
+      </figure>
+      <figure class="figure-screen">
+        <img src="images/cotizacion_guardada_ap.png" width="1166" height="723" alt="AP cotización guardada exitosamente">
+        <figcaption class="figure-caption">AP 737 — cotización guardada</figcaption>
+      </figure>
+      <figure class="figure-screen">
+        <img src="images/confirmacion_emision_ap.png" width="1136" height="674" alt="Confirmación de emisión AP">
+        <figcaption class="figure-caption">AP 737 — confirmación de emisión</figcaption>
+      </figure>
+      <figure class="figure-screen">
+        <img src="images/resumen_emision_ap.png" width="573" height="597" alt="Resumen emisión AP exitosa">
+        <figcaption class="figure-caption">AP 737 — resumen emisión exitosa</figcaption>
+      </figure>
+
+          </article>
+
+          <article class="caso-anidado" id="int-funerario" aria-labelledby="titulo-int-funerario">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.2.b</span>
+              <h4 id="titulo-int-funerario">Funerario</h4>
+            </div>
+            <p class="caso-rol-desc">
+              Cotización y emisión funerario (sesión intermediario 737). Titular ejemplo
+              <code>V-11827512</code> CESAR ANDRES RODRIGUEZ — plan
+              <strong>GRUPO FAMILIAR 6 PERSONAS</strong>, suma <strong>USD$ 2.000</strong>,
+              cobertura total <strong>SI</strong> (USD$ 25.000).
+            </p>
+
+            <h5 class="acceso-paso-titulo">Paso 1 — Datos de Asegurados</h5>
+            <figure class="figure-screen">
+              <img src="images/cotizacion_funerario.png" width="1180" height="716" alt="Funerario: datos titular plan grupo familiar 6 personas">
+              <figcaption class="figure-caption">Funerario — datos de asegurados y plan</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">Paso 2 — Cotización / resumen</h5>
+            <figure class="figure-screen">
+              <img src="images/resumen_cot_funerario.png" width="1217" height="709" alt="Resumen cotización funerario">
+              <figcaption class="figure-caption">Funerario — resumen de cotización</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/cotizacion_guardada_funerario.png" width="1178" height="685" alt="Cotización funerario guardada">
+              <figcaption class="figure-caption">Funerario — cotización guardada</figcaption>
+            </figure>
+
+            <h5 class="acceso-paso-titulo">Emisión</h5>
+            <figure class="figure-screen">
+              <img src="images/confirmacion_emision_funerario.png" width="1169" height="711" alt="Confirmación emisión funerario">
+              <figcaption class="figure-caption">Funerario — confirmación de emisión</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/resumen_emision_funerario.png" width="551" height="659" alt="Resumen emisión funerario exitosa">
+              <figcaption class="figure-caption">Funerario — resumen emisión exitosa</figcaption>
+            </figure>
+
+            <table class="tabla-pruebas" aria-label="Casos Funerario">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">FUN-01</td>
+                  <td>Cotizar funerario</td>
+                  <td>Completar titular; plan grupo familiar; cobertura total SI; avanzar a cotización.</td>
+                  <td>Se calcula prima y se puede guardar la cotización.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+                <tr>
+                  <td class="col-id">FUN-02</td>
+                  <td>Emitir funerario</td>
+                  <td>Desde cotización guardada, completar confirmación hasta emisión.</td>
+                  <td>Emisión satisfactoria con N° de póliza / recibo.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </article>
+
+        <article class="caso-rol" id="int-siniestros-auto" aria-labelledby="titulo-int-siniestros-auto">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.3</span>
+            <h3 id="titulo-int-siniestros-auto">Siniestros Auto</h3>
+          </div>
+          <p class="caso-rol-desc">
+            Flujo de declaración de siniestro auto (6 pasos). Ejemplo: cédula
+            <code>V-5636037</code> CALDERON GABALDON, RAFAEL MARIA — varias pólizas vehículo.
+          </p>
+
+          <h5 class="acceso-paso-titulo">1. Buscar pólizas</h5>
+          <figure class="figure-screen">
+            <img src="images/siniestro_auto_1.png" width="1117" height="571" alt="Siniestro auto: buscar pólizas V-5636037">
+            <figcaption class="figure-caption">Siniestros Auto — búsqueda de pólizas</figcaption>
+          </figure>
+
+          <h5 class="acceso-paso-titulo">2–3. Datos / declaración</h5>
+          <figure class="figure-screen">
+            <img src="images/siniestro_auto_2.png" width="1193" height="691" alt="Siniestro auto paso datos o declaración">
+            <figcaption class="figure-caption">Siniestros Auto — datos / declaración de daños</figcaption>
+          </figure>
+          <figure class="figure-screen">
+            <img src="images/siniestro_auto_3.png" width="1194" height="516" alt="Siniestro auto paso recaudos o continuación">
+            <figcaption class="figure-caption">Siniestros Auto — continuación del flujo</figcaption>
+          </figure>
+
+          <h5 class="acceso-paso-titulo">4. Confirmación</h5>
+          <figure class="figure-screen">
+            <img src="images/siniestro_auto_4.png" width="1144" height="512" alt="Siniestro auto confirmación">
+            <figcaption class="figure-caption">Siniestros Auto — confirmación</figcaption>
+          </figure>
+
+          <table class="tabla-pruebas" aria-label="Casos Siniestros Auto">
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th>Caso</th>
+                <th>Pasos</th>
+                <th>Resultado esperado</th>
+                <th class="col-resultado">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-id">SAU-01</td>
+                <td>Buscar pólizas por cédula</td>
+                <td>Ingresar cédula; <strong>Aplicar</strong>; seleccionar póliza; <strong>Siguiente</strong>.</td>
+                <td>Se listan vehículos asociados y se avanza al siguiente paso.</td>
+                <td class="col-resultado"></td>
+              </tr>
+              <tr>
+                <td class="col-id">SAU-02</td>
+                <td>Declarar hasta confirmación</td>
+                <td>Completar datos, declaración, recaudos y confirmar.</td>
+                <td>Se muestra confirmación / siniestro declarado.</td>
+                <td class="col-resultado"></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="caso-rol" id="int-siniestros-personas" aria-labelledby="titulo-int-siniestros-personas">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.3.1</span>
+            <h3 id="titulo-int-siniestros-personas">Siniestros Personas</h3>
+          </div>
+          <nav class="notificacion-mini-nav" aria-label="Subpuntos de Siniestros Personas">
+            <a href="#int-reembolso-salud">2.3.1.a Reembolso Salud</a>
+            <a href="#int-reembolso-funerario">2.3.1.b Reembolso Funerario</a>
+          </nav>
+
+          <article class="caso-anidado" id="int-reembolso-salud" aria-labelledby="titulo-int-reembolso-salud">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.3.1.a</span>
+              <h4 id="titulo-int-reembolso-salud">Reembolso Salud</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Flujo 5 pasos. Ejemplo: cédula <code>V-10127454</code> — póliza salud colectivo
+              <code>6-11-2050-27738458</code> (asegurados COLMENAREZ / FREYTEZ).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/reembolso_salud_1.png" width="1127" height="546" alt="Reembolso salud: selección de póliza V-10127454">
+              <figcaption class="figure-caption">Reembolso Salud — 1. Selección de póliza</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_salud_2_1.png" width="1212" height="538" alt="Reembolso salud notificación de siniestro">
+              <figcaption class="figure-caption">Reembolso Salud — 2. Notificación (parte 1)</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_salud_2_2.png" width="1204" height="594" alt="Reembolso salud continuación notificación">
+              <figcaption class="figure-caption">Reembolso Salud — 2. Notificación (parte 2)</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_salud_3.png" width="1211" height="590" alt="Reembolso salud confirmación">
+              <figcaption class="figure-caption">Reembolso Salud — 3. Confirmación</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_salud_4.png" width="1074" height="508" alt="Reembolso salud resumen siniestro notificado">
+              <figcaption class="figure-caption">Reembolso Salud — 4. Resumen / siniestro notificado</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Reembolso Salud">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">RSL-01</td>
+                  <td>Notificar reembolso salud</td>
+                  <td>Buscar por cédula; seleccionar asegurado; completar notificación y confirmación.</td>
+                  <td>Siniestro notificado con resumen final.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-reembolso-funerario" aria-labelledby="titulo-int-reembolso-funerario">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.3.1.b</span>
+              <h4 id="titulo-int-reembolso-funerario">Reembolso Funerario</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Ejemplo: cédula <code>V-16229071</code> — póliza
+              <code>6-8-128893-0</code> FUNERARIOS INDIVIDUAL, titular MORANTES VELASCO, ERIKA LENITZA.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/reembolso_funerario_1.png" width="1115" height="478" alt="Reembolso funerario selección póliza V-16229071">
+              <figcaption class="figure-caption">Reembolso Funerario — 1. Selección de póliza</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_funerario_2.png" width="1212" height="604" alt="Reembolso funerario notificación">
+              <figcaption class="figure-caption">Reembolso Funerario — 2. Notificación</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_funerario_3.png" width="1140" height="542" alt="Reembolso funerario confirmación">
+              <figcaption class="figure-caption">Reembolso Funerario — 3. Confirmación</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/reembolso_funerario_4.png" width="1080" height="518" alt="Reembolso funerario resumen">
+              <figcaption class="figure-caption">Reembolso Funerario — 4. Resumen</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Reembolso Funerario">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">RFU-01</td>
+                  <td>Notificar reembolso funerario</td>
+                  <td>Buscar póliza funeraria; notificar; confirmar.</td>
+                  <td>Siniestro funerario notificado con resumen.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </article>
+
+        <article class="caso-rol" id="int-requerimientos" aria-labelledby="titulo-int-requerimientos">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.4</span>
+            <h3 id="titulo-int-requerimientos">Gestión de Requerimientos</h3>
+          </div>
+          <nav class="notificacion-mini-nav" aria-label="Subpuntos de Gestión de Requerimientos">
+            <a href="#int-requerimientos-creacion">2.4.a Creación</a>
+            <a href="#int-requerimientos-consulta">2.4.b Consulta</a>
+          </nav>
+
+          <article class="caso-anidado" id="int-requerimientos-creacion" aria-labelledby="titulo-int-requerimientos-creacion">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.4.a</span>
+              <h4 id="titulo-int-requerimientos-creacion">Creación</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Formulario <strong>Datos del Requerimiento</strong>: tipo movimiento
+              <strong>COTIZACION</strong>, motivo <strong>ACTUALIZACION VALORES</strong>,
+              línea/ramo automóvil, moneda dólares; titular <code>V-11827512</code>
+              CESAR ANDRES RODRIGUEZ.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/requerimiento_crear_1.png" width="1213" height="609" alt="Crear requerimiento: datos del requerimiento y titular">
+              <figcaption class="figure-caption">Requerimientos — creación (datos)</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/requerimiento_crear_2.png" width="1089" height="596" alt="Confirmación creación requerimiento paso 2">
+              <figcaption class="figure-caption">Requerimientos — confirmación (paso 2)</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/requerimiento_crear_3.png" width="1103" height="525" alt="Confirmación creación requerimiento paso 3">
+              <figcaption class="figure-caption">Requerimientos — confirmación (paso 3)</figcaption>
+            </figure>
+            <figure class="figure-screen">
+              <img src="images/requerimiento_crear_ok.png" width="1099" height="583" alt="Creación de requerimiento exitoso">
+              <figcaption class="figure-caption">Requerimientos — creación exitosa</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Creación Requerimientos">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">REQ-01</td>
+                  <td>Crear requerimiento</td>
+                  <td>Completar tipo/motivo/ramo/moneda y datos del titular; confirmar hasta éxito.</td>
+                  <td>Mensaje de creación exitosa con correlativo del requerimiento.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="caso-anidado" id="int-requerimientos-consulta" aria-labelledby="titulo-int-requerimientos-consulta">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.4.b</span>
+              <h4 id="titulo-int-requerimientos-consulta">Consulta</h4>
+            </div>
+            <p class="screen-desc acceso-paso-desc">
+              Consulta de requerimientos creados: filtros y grilla de seguimiento.
+            </p>
+            <figure class="figure-screen">
+              <img src="images/requerimiento_consulta.png" width="1144" height="399" alt="Consulta de requerimientos">
+              <figcaption class="figure-caption">Requerimientos — consulta</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Consulta Requerimientos">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">REQ-02</td>
+                  <td>Consultar requerimientos</td>
+                  <td>Abrir consulta; aplicar filtros; ubicar el requerimiento creado.</td>
+                  <td>Aparece en el listado con su estatus.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </article>
+
+        <article class="caso-rol" id="int-expedientes" aria-labelledby="titulo-int-expedientes">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">2.5</span>
+            <h3 id="titulo-int-expedientes">Expedientes</h3>
+          </div>
+          <nav class="notificacion-mini-nav" aria-label="Subpuntos de Expedientes">
+            <a href="#int-expedientes-personas">2.5.a Personas</a>
+            <a href="#int-expedientes-polizas">2.5.b Pólizas</a>
+            <a href="#int-expedientes-siniestros">2.5.c Siniestros</a>
+          </nav>
+          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-personas" aria-labelledby="titulo-int-expedientes-personas">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.5.a</span>
+              <h4 id="titulo-int-expedientes-personas">Personas</h4>
+            </div>
+          </article>
+          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-polizas" aria-labelledby="titulo-int-expedientes-polizas">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.5.b</span>
+              <h4 id="titulo-int-expedientes-polizas">Pólizas</h4>
+            </div>
+          </article>
+          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-siniestros" aria-labelledby="titulo-int-expedientes-siniestros">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">2.5.c</span>
+              <h4 id="titulo-int-expedientes-siniestros">Siniestros</h4>
+            </div>
+          </article>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== PROVEEDORES ========== -->
+    <section id="rol-proveedores" class="screen" aria-labelledby="titulo-proveedores">
+      <div class="screen-header">
+        <span class="screen-num" aria-hidden="true">3</span>
+        <h2 id="titulo-proveedores">Rol Proveedores</h2>
+        <p class="screen-desc">
+          Tras login y selección de <strong>Proveedor</strong>, los casos se agrupan por módulo.
+        </p>
+      </div>
+
+      <nav class="notificacion-mini-nav" aria-label="Casos del rol Proveedores">
+        <a href="#prov-consultas">3.1 Consultas</a>
+        <a href="#prov-comprobantes">3.1.a Comprobantes de Retención</a>
+        <a href="#prov-ordenes">3.1.b Órdenes Médicas</a>
+        <a href="#prov-clave-emergencia">3.2 Clave de Emergencia</a>
+      </nav>
+
+      <div class="casos-rol">
+        <article class="caso-rol" id="prov-consultas" aria-labelledby="titulo-prov-consultas">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">3.1</span>
+            <h3 id="titulo-prov-consultas">Consultas</h3>
+          </div>
+          <nav class="notificacion-mini-nav" aria-label="Subpuntos de Consultas del proveedor">
+            <a href="#prov-comprobantes">3.1.a Comprobantes de Retención</a>
+            <a href="#prov-ordenes">3.1.b Órdenes Médicas</a>
+          </nav>
+          <article class="caso-anidado caso-anidado-vacio" id="prov-comprobantes" aria-labelledby="titulo-prov-comprobantes">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">3.1.a</span>
+              <h4 id="titulo-prov-comprobantes">Comprobantes de Retención</h4>
+            </div>
+          </article>
+          <article class="caso-anidado caso-anidado-vacio" id="prov-ordenes" aria-labelledby="titulo-prov-ordenes">
+            <div class="caso-rol-header">
+              <span class="caso-rol-num" aria-hidden="true">3.1.b</span>
+              <h4 id="titulo-prov-ordenes">Órdenes Médicas</h4>
+            </div>
+          </article>
+        </article>
+
+        <article class="caso-rol" id="prov-clave-emergencia" aria-labelledby="titulo-prov-clave">
+          <div class="caso-rol-header">
+            <span class="caso-rol-num" aria-hidden="true">3.2</span>
+            <h3 id="titulo-prov-clave">Clave de Emergencia</h3>
+          </div>
+          <p class="caso-rol-pendiente">Casos de esta sección pendientes de documentar.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Cobertura AMD (AP 50400) — pruebas unitarias · Banesco Seguros Online · ibSoft
+  </footer>
+</body>
+</html>
