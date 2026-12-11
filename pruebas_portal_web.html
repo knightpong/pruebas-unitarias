@@ -700,6 +700,17 @@
             <figcaption class="figure-caption">Siniestros Auto — 5. Siniestro declarado</figcaption>
           </figure>
 
+          <h5 class="acceso-paso-titulo">Impresión Finiquito / Declaración (1ª página)</h5>
+          <p class="screen-desc acceso-paso-desc">
+            PDF <code>Finiquito_6-250012567.pdf</code>, página 1: declaración de siniestro automóvil —
+            póliza <code>6-25-199830</code>, siniestro <code>6-250012567</code>,
+            asegurado <code>V-5636037</code> CALDERON GABALDON, RAFAEL MARIA.
+          </p>
+          <figure class="figure-screen figure-sm">
+            <img src="images/impresion_finiquito_siniestro_auto.png" width="1275" height="1650" alt="Finiquito siniestro auto primera página 6-250012567">
+            <figcaption class="figure-caption">Siniestros Auto — impresión Finiquito (1ª página PDF)</figcaption>
+          </figure>
+
           <table class="tabla-pruebas" aria-label="Casos Siniestros Auto">
             <thead>
               <tr>
@@ -723,6 +734,13 @@
                 <td>Declarar hasta siniestro declarado</td>
                 <td>Completar datos, declaración, recaudos, confirmar.</td>
                 <td>Se muestra pantalla de siniestro declarado.</td>
+                <td class="col-resultado"></td>
+              </tr>
+              <tr>
+                <td class="col-id">SAU-03</td>
+                <td>Finiquito / declaración PDF</td>
+                <td>Abrir / imprimir documento Finiquito del siniestro.</td>
+                <td>PDF con datos del asegurado, póliza y N° de siniestro (ej. <code>6-250012567</code>).</td>
                 <td class="col-resultado"></td>
               </tr>
             </tbody>
@@ -947,18 +965,75 @@
               <span class="caso-rol-num" aria-hidden="true">2.5.a</span>
               <h4 id="titulo-int-expedientes-personas">Personas</h4>
             </div>
+            <p class="caso-rol-pendiente">Sin capturas en esta entrega.</p>
           </article>
-          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-polizas" aria-labelledby="titulo-int-expedientes-polizas">
+          <article class="caso-anidado" id="int-expedientes-polizas" aria-labelledby="titulo-int-expedientes-polizas">
             <div class="caso-rol-header">
               <span class="caso-rol-num" aria-hidden="true">2.5.b</span>
               <h4 id="titulo-int-expedientes-polizas">Pólizas</h4>
             </div>
+            <p class="screen-desc acceso-paso-desc">
+              Expediente digital — <strong>Recaudos Póliza</strong> (carga de recaudos).
+              Documentos entregados con estatus <strong>Cargado</strong> (cédula, RIF, solicitud, etc.).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/expediente_poliza.png" width="1158" height="632" alt="Expediente digital recaudos póliza documentos cargados">
+              <figcaption class="figure-caption">Expedientes — 2.5.b Recaudos póliza</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Expediente Pólizas">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">EXP-01</td>
+                  <td>Cargar recaudos de póliza</td>
+                  <td>Abrir Expediente Digital → Pólizas; cargar documentos permitidos (JPG/PDF).</td>
+                  <td>Documentos aparecen como <strong>Cargado</strong> con vista previa.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
-          <article class="caso-anidado caso-anidado-vacio" id="int-expedientes-siniestros" aria-labelledby="titulo-int-expedientes-siniestros">
+          <article class="caso-anidado" id="int-expedientes-siniestros" aria-labelledby="titulo-int-expedientes-siniestros">
             <div class="caso-rol-header">
               <span class="caso-rol-num" aria-hidden="true">2.5.c</span>
               <h4 id="titulo-int-expedientes-siniestros">Siniestros</h4>
             </div>
+            <p class="screen-desc acceso-paso-desc">
+              Expediente digital — <strong>Recaudos Siniestro</strong>.
+              Documentos con estatus <strong>Entregado</strong> (recipe, cédula herederos, informe médico).
+            </p>
+            <figure class="figure-screen">
+              <img src="images/expediente_siniestro.png" width="1134" height="646" alt="Expediente digital recaudos siniestro documentos entregados">
+              <figcaption class="figure-caption">Expedientes — 2.5.c Recaudos siniestro</figcaption>
+            </figure>
+            <table class="tabla-pruebas" aria-label="Casos Expediente Siniestros">
+              <thead>
+                <tr>
+                  <th class="col-id">ID</th>
+                  <th>Caso</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th class="col-resultado">Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-id">EXP-02</td>
+                  <td>Cargar / ver recaudos de siniestro</td>
+                  <td>Abrir Expediente Digital → Siniestros; revisar documentos entregados.</td>
+                  <td>Listado con estatus <strong>Entregado</strong>.</td>
+                  <td class="col-resultado"></td>
+                </tr>
+              </tbody>
+            </table>
           </article>
         </article>
       </div>
@@ -1059,10 +1134,35 @@
             <span class="caso-rol-num" aria-hidden="true">3.2</span>
             <h3 id="titulo-prov-clave">Clave de Emergencia</h3>
           </div>
+          <p class="caso-rol-desc">
+            Flujo proveedor (ej. CLINICA SANATRIX): Notificación Siniestros → Clave de Emergencia.
+            Ejemplo búsqueda cédula <code>V-12616390</code>.
+          </p>
+
+          <h5 class="acceso-paso-titulo">1. Selección de póliza</h5>
           <figure class="figure-screen">
-            <img src="images/prov_clave_emergencia.png" width="1115" height="538" alt="Proveedor 0110005: clave de emergencia">
-            <figcaption class="figure-caption">Proveedor 0110005 — clave de emergencia</figcaption>
+            <img src="images/prov_clave_1.png" width="1348" height="657" alt="Clave de emergencia: selección de póliza V-12616390">
+            <figcaption class="figure-caption">Clave de emergencia — 1. Selección de póliza</figcaption>
           </figure>
+
+          <h5 class="acceso-paso-titulo">2. Notificación de siniestro</h5>
+          <figure class="figure-screen">
+            <img src="images/prov_clave_2.png" width="1214" height="714" alt="Clave de emergencia: notificación de siniestro">
+            <figcaption class="figure-caption">Clave de emergencia — 2. Notificación</figcaption>
+          </figure>
+
+          <h5 class="acceso-paso-titulo">3. Recaudos / confirmación</h5>
+          <figure class="figure-screen">
+            <img src="images/prov_clave_3.png" width="1157" height="671" alt="Clave de emergencia paso 3">
+            <figcaption class="figure-caption">Clave de emergencia — 3. Continuación del flujo</figcaption>
+          </figure>
+
+          <h5 class="acceso-paso-titulo">4. Resultado</h5>
+          <figure class="figure-screen">
+            <img src="images/prov_clave_4.png" width="1087" height="425" alt="Clave de emergencia paso 4 resultado">
+            <figcaption class="figure-caption">Clave de emergencia — 4. Resultado</figcaption>
+          </figure>
+
           <table class="tabla-pruebas" aria-label="Casos Clave de Emergencia">
             <thead>
               <tr>
@@ -1076,9 +1176,9 @@
             <tbody>
               <tr>
                 <td class="col-id">PRV-03</td>
-                <td>Clave de emergencia</td>
-                <td>Abrir Clave de Emergencia; completar / consultar según pantalla.</td>
-                <td>Operación disponible para el proveedor 0110005.</td>
+                <td>Clave de emergencia completa</td>
+                <td>Buscar póliza por cédula; notificar; completar recaudos/confirmación hasta el final.</td>
+                <td>Flujo termina con notificación / clave registrada.</td>
                 <td class="col-resultado"></td>
               </tr>
             </tbody>
